@@ -8,13 +8,13 @@ series: jane-street
 series_order: 2
 ---
 
-Last time I outlined what Jane Street is and what they look for. The single most important technical area they test? **Probability**. Not finance, not machine learning, not even algorithms — probability.
+Last time I outlined what Jane Street is and what they look for. The single most important technical area they test? **Probability**. Finance, machine learning, even algorithms all rank behind it.
 
 This episode is a bootcamp covering the concepts that appear again and again in quant interviews. Every result is verified with Monte Carlo simulation, because that's how I check my own reasoning.
 
 ## Why Probability Above All Else
 
-Jane Street's interviewing page says: *"Finance background: optional."* What they actually test is how you think under uncertainty. Markets are noisy. Prices are stochastic. Every trading decision is a probability calculation.
+Jane Street's [interviewing page](https://www.janestreet.com/join-jane-street/interviewing/) says it right under Quantitative Trading: *"Finance background: optional."* What they actually test is how you think under uncertainty. Markets are noisy. Prices are stochastic. Every trading decision is a probability calculation.
 
 The mathematical foundation of market-making is deceptively simple: observe a noisy signal, update your belief about the true value, and decide how much to bet. That's conditional expectation. Everything else builds on it.
 
@@ -38,7 +38,7 @@ The prior dominates. Even with an excellent test, a rare disease means most posi
 
 I simulated this with 200,000 trials at different priors:
 
-| Prior P(D) | P(Disease | Positive) |
+| Prior P(D) | P(Disease \| Positive) |
 |------------|--------------------------|
 | 0.001      | 9.02%                    |
 | 0.01       | 50.0%                    |
@@ -105,7 +105,7 @@ The general formula uses **Conway's algorithm** (named after John Horton Conway)
 E[wait for pattern A] = Σ 2^k for each k in overlap(A, A)
 ```
 
-where "overlap" measures where the prefix and suffix of A match. HT has no self-overlap → 2² = 4. HH overlaps at position 1 → 2² + 2¹ = 6. HTH overlaps at positions 0 and 2 → 2³ + 2¹ = 10.
+where the sum runs over every length k at which a prefix of A matches a suffix of the same length. For HT only k = 2 counts, the whole pattern → 2² = 4. HH also matches at k = 1 → 2² + 2¹ = 6. HTH matches at k = 1 and k = 3 → 2³ + 2¹ = 10.
 
 My simulation over 200K trials confirms: HT = 4.00, HH = 5.98, HTH = 10.00, HHT = 8.00.
 
@@ -122,10 +122,10 @@ You have $i. Your opponent has $(N-i). Each round, you win $1 with probability p
 | Starting $i | Total $N | p    | P(win all) |
 |-------------|----------|------|------------|
 | 50          | 100      | 0.50 | 0.5000     |
-| 50          | 100      | 0.49 | 0.1197     |
-| 50          | 100      | 0.48 | 0.0277     |
+| 50          | 100      | 0.49 | 0.1192     |
+| 50          | 100      | 0.48 | 0.0179     |
 
-A 1% disadvantage (p = 0.49 instead of 0.50) drops your win probability from 50% to 12%. A 2% disadvantage drops it to under 3%. **Small edges compound massively over many trials.**
+A 1% disadvantage (p = 0.49 instead of 0.50) drops your win probability from 50% to 12%. A 2% disadvantage drops it to under 2%. **Small edges compound massively over many trials.**
 
 This has a profound implication for trading: if you have even a tiny negative edge, you will eventually go broke with probability 1 if you play long enough. Jane Street's entire business model is built on having a *positive* edge — however small — and playing a very large number of rounds.
 
@@ -176,15 +176,17 @@ All simulation code is in `~/github/quant-learning/probability_bootcamp.py` and 
 
 | Resource | What It Covers | Priority |
 |----------|---------------|----------|
-| *Heard on the Street* (Tiantong) | 200+ quant interview probability questions | P0 |
+| *Heard on the Street* (Timothy Falcon Crack) | Quant interview questions with worked solutions | P0 |
 | *A Practical Guide to Quantitative Finance Interviews* (Xinfeng Zhou) | Probability, brainteasers, option pricing | P0 |
-| Jane Street Puzzles | Monthly brain teasers testing creative probability | P1 |
+| [Jane Street Puzzles](https://www.janestreet.com/puzzles/) | Brain teasers, a new one every month or two | P1 |
 | *Fifty Challenging Problems in Probability* (Mosteller) | Classic short problems with elegant solutions | P1 |
-| 3Blue1Brown's Bayes theorem video | Best visual explanation of Bayesian updating | P2 |
+| [3Blue1Brown's Bayes theorem video](https://www.youtube.com/watch?v=HZGCoVF3YvM) | Best visual explanation of Bayesian updating | P2 |
 
 ## What's Next
 
 Episode 3 will cover OCaml — the language Jane Street runs on. No functional programming experience required; I started from zero too.
+
+*Last reviewed and updated 2026-12-23: corrected two values in the gambler's ruin table (p = 0.49: 0.1192, was 0.1197; p = 0.48: 0.0179, was 0.0277) — re-derived from the closed form, a 200,000-trial simulation, and the practice script referenced above; fixed the overlap lengths in the Conway algorithm example; fixed the Bayes table header so it renders as a table; corrected the author of *Heard on the Street* (Timothy Falcon Crack); added links to the resources.*
 
 ---
 
