@@ -147,7 +147,7 @@ Jane Street 在软件构建方面出奇地透明。以下是公开已知的内�
 - **增量计算**：只重新计算变化的部分。他们的函数式编程页面把 [Incremental](https://github.com/janestreet/incremental) 称作"自调整计算图的库"——类似 React 的 virtual DOM diff，但用于定价模型和风控计算。当一个 tick 到达时，系统只传播受影响的计算。
 - **Dune**：Jane Street 开发并开源了这套构建系统，现在整个 OCaml 社区都在用。
 - **magic-trace**：一个开源工具（[GitHub 6k+ stars](https://github.com/janestreet/magic-trace)），利用 Intel Processor Trace 记录每一次函数调用，分辨率约 40 ns，所以你能看出生产服务为什么有些请求慢、其他请求却飞快。
-- **代码审查与上线**：技术页面提到了 Iron——Jane Street 内部的代码审查和发布管理系统；Signals & Threads 里的生产工程师则把任何触及交易的系统的审查和上线流程描述为"很严格"——理应如此，一次糟糕的上线可能让他们没法交易。
+- **代码审查与上线**：技术页面提到了 Iron——Jane Street 内部的代码审查和发布管理系统；Signals & Threads 的一位生产工程师则说，监控软件的审查和上线流程"非常严格……理应如此，因为一旦出错会真的影响我们交易的能力"。
 - **[Signals & Threads 播客](https://signalsandthreads.com/)**：Ron Minsky 主持，与 Jane Street 工程师讨论时钟同步、可靠组播、构建系统、可重配置硬件等话题。（Ron 和 Yaron Minsky 是同一个人，字幕里两种叫法都出现过。）这是了解他们工程文化的一扇窗。
 
 ## 我的实操练习
